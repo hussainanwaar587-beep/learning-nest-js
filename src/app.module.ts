@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ProductModule } from './product/product.module.js';
@@ -8,10 +8,15 @@ import { CategoryModule } from './category/category.module.js';
 import { StudentModule } from './student/student.module.js';
 import { UserRolesController } from './user-roles/user-roles.controller.js';
 import { ExceptionController } from './exception/exception.controller.js';
+import { LoggerMiddleware } from './middleware/logger/logger.middleware.js';
 
 @Module({
   imports: [ProductModule, UserModule, EmployeeModule, CategoryModule, StudentModule],
   controllers: [AppController, UserRolesController, ExceptionController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(LoggerMiddleware).forRoutes('*')
+  }
+}
