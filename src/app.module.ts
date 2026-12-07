@@ -9,9 +9,10 @@ import { StudentModule } from './student/student.module.js';
 import { UserRolesController } from './user-roles/user-roles.controller.js';
 import { ExceptionController } from './exception/exception.controller.js';
 import { LoggerMiddleware } from './middleware/logger/logger.middleware.js';
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
-  imports: [ProductModule, UserModule, EmployeeModule, CategoryModule, StudentModule],
+  imports: [ProductModule, UserModule, EmployeeModule, CategoryModule, StudentModule, DatabaseModule],
   controllers: [AppController, UserRolesController, ExceptionController],
   providers: [AppService],
 })
