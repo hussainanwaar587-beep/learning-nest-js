@@ -5,10 +5,12 @@ import { ProductModule } from './product/product.module.js';
 import { UserModule } from './user/user.module.js';
 import { EmployeeModule } from './employee/employee.module.js';
 import { CategoryModule } from './category/category.module.js';
+import { StudentModule } from './student/student.module.js';
+import { UserRolesController } from './user-roles/user-roles.controller.js';
 
 @Module({
-  imports: [ProductModule, UserModule, EmployeeModule, CategoryModule],
-  controllers: [AppController],
+  imports: [ProductModule, UserModule, EmployeeModule, CategoryModule, StudentModule],
+  controllers: [AppController, UserRolesController],
   providers: [AppService],
 })
 export class AppModule {}

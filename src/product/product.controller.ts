@@ -1,11 +1,13 @@
+import { AuthGuard } from '../guards/auth/auth.guard.js';
 import { ProductService } from './product.service.js';
-import { Body, Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 
 @Controller('product')
 export class ProductController {
     constructor(private readonly productService:ProductService){}
     
     @Get()
+    @UseGuards(AuthGuard)
     getAllProducts() {
         return this.productService.getAllProducts();
     }
