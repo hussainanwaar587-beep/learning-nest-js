@@ -7,10 +7,11 @@ import { EmployeeModule } from './employee/employee.module.js';
 import { CategoryModule } from './category/category.module.js';
 import { StudentModule } from './student/student.module.js';
 import { UserRolesController } from './user-roles/user-roles.controller.js';
+import { ExceptionController } from './exception/exception.controller.js';
 
 @Module({
   imports: [ProductModule, UserModule, EmployeeModule, CategoryModule, StudentModule],
-  controllers: [AppController, UserRolesController],
+  controllers: [AppController, UserRolesController, ExceptionController],
   providers: [AppService],
 })
 export class AppModule {}
