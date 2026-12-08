@@ -6,12 +6,12 @@ export class DatabaseService {
 
     onModuleInit() {
         this.isConnected = true;
-        console.log('Database connected!');
+        // console.log('Database connected!');
     }
 
     onApplicationShutdown(signal: string) {
         this.isConnected = false;
-        console.log(`Database disconnected. Signal ${signal}`);
+        // console.log(`Database disconnected. Signal ${signal}`);
     }
 
     getStatus() {

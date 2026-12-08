@@ -13,11 +13,12 @@ import { DatabaseModule } from './database/database.module.js';
 import { ConfigModule } from '@nestjs/config'
 import { EvService } from './ev/ev.service.js';
 import { EvModule } from './ev/ev.module.js';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   imports: [ProductModule, UserModule, EmployeeModule, CategoryModule, StudentModule, DatabaseModule, ConfigModule.forRoot({
     isGlobal: true,
-  }), EvModule],
+  }), EvModule, MongooseModule.forRoot(process.env.DATABASE_URL!)],
   controllers: [AppController, UserRolesController, ExceptionController],
   providers: [AppService, EvService],
 })
